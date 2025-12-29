@@ -1,0 +1,81 @@
+#include <Servo.h>
+Servo s1;
+const int trigPin = 10;
+const int echoPin = 9;
+const int greenPin = 13;
+const int yellowPin = 12;
+const int redPin = 11;
+const int zujalica =8;
+
+
+long duration;
+int distanceCm, distanceInch;
+void setup()
+{
+
+Serial.begin(9600); 
+pinMode(trigPin, OUTPUT);
+pinMode(echoPin, INPUT);
+pinMode(greenPin, OUTPUT);
+pinMode(yellowPin, OUTPUT);
+pinMode(redPin, OUTPUT);
+pinMode(zujalica,OUTPUT);
+
+
+s1.attach(3);   // Servo Motor
+
+
+
+}
+void loop() 
+{
+digitalWrite(trigPin, LOW);
+delayMicroseconds(2);
+digitalWrite(trigPin, HIGH);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+duration = pulseIn(echoPin, HIGH);
+distanceCm= duration*0.034/2;
+distanceInch = duration*0.0133/2;
+Serial.println("Distance: ");
+Serial.println(distanceCm);
+delay(50);
+pinMode(redPin,HIGH);
+if(distanceCm <10)
+{
+  delay(300);
+ digitalWrite(redPin,LOW);
+ 
+ digitalWrite(yellowPin,HIGH);
+ delay(500);
+ digitalWrite(yellowPin,LOW);
+ delay(500);
+ digitalWrite(yellowPin,HIGH);
+ delay(500);
+ digitalWrite(yellowPin,LOW);
+ delay(500);
+ digitalWrite(yellowPin,HIGH);
+ delay(500);
+ digitalWrite(yellowPin,LOW);
+ 
+ digitalWrite(greenPin,HIGH);
+ digitalWrite(zujalica,HIGH);
+ s1.write(90);
+ delay(2000);
+
+ 
+}
+
+else
+
+{
+  digitalWrite(greenPin,LOW);
+  digitalWrite(zujalica,HIGH);
+  digitalWrite(redPin,HIGH);
+   s1.write(0);
+    delay(10);
+    
+ 
+}
+
+}
